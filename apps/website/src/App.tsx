@@ -63,6 +63,11 @@ const products: Product[] = Object.entries(configModules)
   })
   .sort((left, right) => left.config.website.order - right.config.website.order)
 
+const storeItemCount = products.filter(
+  (product) => product.config.store.storeId
+).length
+const storeItemLabel = String(storeItemCount).padStart(2, "0")
+
 function hostLabel(name: string) {
   if (name === "<all_urls>") return "all sites"
 
@@ -110,6 +115,41 @@ const principles = [
     detail: "No vague background behaviour.",
     sample: "on click / navigation / named site",
     title: "When it runs"
+  }
+]
+
+const factoryStages = [
+  {
+    code: "01",
+    detail: "Reduce the idea to one browser problem and one clear outcome.",
+    label: "Brief",
+    output: "singlePurpose"
+  },
+  {
+    code: "02",
+    detail: "Generate the right typed surface with the shared OSBE foundation.",
+    label: "Scaffold",
+    output: "pnpm new:extension"
+  },
+  {
+    code: "03",
+    detail: "Declare access, local data, runtime boundaries, and store facts.",
+    label: "Specify",
+    output: "extension.config.json"
+  },
+  {
+    code: "04",
+    detail:
+      "Run validation, available tests, typechecks, and production builds.",
+    label: "Verify",
+    output: "pnpm check"
+  },
+  {
+    code: "05",
+    detail:
+      "Package one installable extension with artwork and release inputs.",
+    label: "Ship",
+    output: "chrome-mv3-prod.zip"
   }
 ]
 
@@ -173,11 +213,14 @@ function Header() {
           id="site-navigation"
           aria-label="Main navigation"
           className={open ? "nav nav-open" : "nav"}>
+          <a href="#factory" onClick={() => setOpen(false)}>
+            Factory
+          </a>
           <a href="#extensions" onClick={() => setOpen(false)}>
-            Extensions
+            Output
           </a>
           <a href="#principles" onClick={() => setOpen(false)}>
-            Principles
+            Standards
           </a>
           <a href="#build" onClick={() => setOpen(false)}>
             Build your own
@@ -205,22 +248,38 @@ function LineGutter() {
 
 function IconFan() {
   return (
-    <div className="icon-fan" aria-label="The five OSBE extensions">
-      {products.map((product, index) => (
-        <a
-          className="fan-item"
-          href={`#${product.config.slug}`}
-          key={product.config.slug}
-          style={
-            {
-              "--accent": product.accent,
-              "--fan-index": index
-            } as React.CSSProperties
-          }>
-          <img src={product.icon} alt="" />
-          <span>{product.shortName}</span>
-        </a>
-      ))}
+    <div className="factory-console">
+      <div className="factory-console-head" aria-hidden="true">
+        <span>OSBE / MONOREPO FACTORY FLOOR</span>
+        <span>{storeItemLabel} STORE ITEMS</span>
+      </div>
+      <div className="icon-fan" aria-label="Five extensions off the OSBE line">
+        {products.map((product, index) => (
+          <a
+            className="fan-item"
+            href={`#${product.config.slug}`}
+            key={product.config.slug}
+            style={
+              {
+                "--accent": product.accent,
+                "--fan-index": index
+              } as React.CSSProperties
+            }>
+            <span className="output-code" aria-hidden="true">
+              OUT-{String(index + 1).padStart(2, "0")}
+            </span>
+            <img src={product.icon} alt="" />
+            <span>{product.shortName}</span>
+          </a>
+        ))}
+      </div>
+      <div className="factory-console-foot" aria-hidden="true">
+        <span>FOCUSED INPUT</span>
+        <span>→</span>
+        <span>SHARED SYSTEM</span>
+        <span>→</span>
+        <span>INSTALLABLE OUTPUT</span>
+      </div>
     </div>
   )
 }
@@ -261,23 +320,27 @@ function Hero() {
       <section className="hero shell">
         <LineGutter />
         <div className="hero-copy reveal">
+          <p className="hero-kicker">
+            OPEN SOURCE PRODUCTION LINE // {storeItemLabel} STORE ITEMS
+          </p>
           <h1>
-            Small tools.
+            Browser
             <br />
-            Open source.
+            extension
             <br />
-            No mystery.
+            factory.
           </h1>
           <p>
-            OSBE makes focused browser extensions with public source,
-            plain-language permissions, and no hidden business model.
+            OSBE turns focused ideas into production-ready Chrome extensions.
+            One shared system handles the scaffold, permissions, artwork,
+            checks, and release—out in the open.
           </p>
           <div className="hero-actions">
-            <ArrowLink className="button-primary" href="#extensions">
-              Browse the extensions
+            <ArrowLink className="button-primary" href="#factory">
+              Tour the factory
             </ArrowLink>
-            <ArrowLink className="button-secondary" href={repoUrl}>
-              Inspect the source
+            <ArrowLink className="button-secondary" href="#extensions">
+              Browse the output
             </ArrowLink>
           </div>
         </div>
@@ -290,13 +353,64 @@ function Hero() {
         </div>
       </section>
       <div className="manifesto shell reveal">
-        <strong>Built different, on purpose.</strong>
+        <strong>Not a collection. A production system.</strong>
         <p>
-          Single-purpose, transparent, and under your control—so you can use the
-          web, not wonder what is hiding behind the toolbar.
+          Each extension is a finished tool and proof of the line behind it:
+          shared foundations, explicit access, repeatable checks, and a clear
+          path from idea to store.
         </p>
       </div>
     </main>
+  )
+}
+
+function Factory() {
+  return (
+    <section className="factory-section section shell" id="factory">
+      <div className="section-index reveal">
+        <strong>02</strong>
+        <span>/ FACTORY</span>
+      </div>
+      <div className="section-main">
+        <h2 className="display-heading reveal">One line. Repeatable output.</h2>
+        <div className="factory-intro reveal">
+          <p>
+            A software factory is not about shipping more for the sake of it. It
+            is how OSBE makes the important parts—scope, access, quality, and
+            release—repeatable.
+          </p>
+          <code>idea → scaffold → specify → verify → ship</code>
+        </div>
+        <ol className="factory-flow">
+          {factoryStages.map((stage, index) => (
+            <li
+              className="factory-stage reveal"
+              key={stage.label}
+              style={
+                {
+                  "--accent": products[index]?.accent ?? "var(--ink)",
+                  "--delay": `${index * 65}ms`
+                } as React.CSSProperties
+              }>
+              <div className="factory-stage-head">
+                <span>{stage.code}</span>
+                <i aria-hidden="true" />
+              </div>
+              <h3>{stage.label}</h3>
+              <p>{stage.detail}</p>
+              <code>{stage.output}</code>
+            </li>
+          ))}
+        </ol>
+        <div className="factory-equation reveal">
+          <span>INPUT</span>
+          <strong>One focused browser problem</strong>
+          <span aria-hidden="true">→</span>
+          <span>OUTPUT</span>
+          <strong>An extension people can inspect</strong>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -304,11 +418,13 @@ function Extensions() {
   return (
     <section className="section shell extension-section" id="extensions">
       <div className="section-index reveal">
-        <strong>02</strong>
-        <span>/ EXTENSIONS</span>
+        <strong>03</strong>
+        <span>/ OUTPUT</span>
       </div>
       <div className="section-main">
-        <h2 className="display-heading reveal">Five tools. Five clear jobs.</h2>
+        <h2 className="display-heading reveal">
+          Five extensions off the line.
+        </h2>
         <div className="product-list">
           {products.map((product, index) => {
             const permissions = product.config.permissions
@@ -380,16 +496,16 @@ function Principles() {
   return (
     <section className="principles section shell" id="principles">
       <div className="section-index reveal">
-        <strong>03</strong>
-        <span>/ PRINCIPLES</span>
+        <strong>04</strong>
+        <span>/ STANDARDS</span>
       </div>
       <div className="section-main">
         <h2 className="display-heading reveal">
-          You shouldn’t have to trust a black box.
+          Every release shows its working.
         </h2>
         <p className="section-intro reveal">
-          Every OSBE extension publishes the facts that matter before you
-          install it.
+          The factory only works if its output is inspectable. Every OSBE
+          extension publishes the facts that matter before you install it.
         </p>
         <div className="principle-grid">
           {principles.map((principle, index) => (
@@ -433,14 +549,14 @@ function BuildSection() {
     <section className="build-section" id="build">
       <div className="shell build-shell">
         <div className="build-index" aria-hidden="true">
-          <span>OSBE</span>
-          <span>// BUILD</span>
+          <span>05</span>
+          <span>// BUILD ON THE LINE</span>
         </div>
         <div className="build-copy reveal">
-          <h2>Fork one. Build your own.</h2>
+          <h2>Put an idea on the line.</h2>
           <p>
-            The same foundation behind every OSBE extension is yours to inspect,
-            adapt, and ship.
+            Start with the same factory floor behind every OSBE extension, then
+            inspect it, adapt it, and ship your own focused tool.
           </p>
         </div>
         <div className="build-workbench reveal">
@@ -490,12 +606,12 @@ function Footer() {
         <div className="footer-main">
           <div className="footer-brand">
             <BrandMark compact />
-            <p>Open-source browser extensions, built in the open.</p>
+            <p>The open-source browser extension factory.</p>
           </div>
           <div className="footer-column">
-            <strong>Extensions</strong>
-            <a href="#extensions">All extensions</a>
-            <a href="#principles">How it works</a>
+            <strong>Factory</strong>
+            <a href="#factory">Production line</a>
+            <a href="#extensions">Shipped output</a>
           </div>
           <div className="footer-column">
             <strong>Build</strong>
@@ -516,9 +632,9 @@ function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>OSBE // OPEN SOURCE</span>
-          <strong>The code is the product.</strong>
-          <span>BUILT IN THE OPEN</span>
+          <span>OSBE // FACTORY FLOOR</span>
+          <strong>The factory is the code.</strong>
+          <span>FOCUSED TOOLS OUT</span>
         </div>
       </div>
     </footer>
@@ -553,6 +669,7 @@ export function App() {
     <>
       <Header />
       <Hero />
+      <Factory />
       <Extensions />
       <Principles />
       <BuildSection />

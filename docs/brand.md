@@ -1,32 +1,40 @@
 # OSBE Brand System
 
-OSBE stands for Open Source Browser Extensions: small browser tools with public source, clear permissions, and behaviour people can reason about.
+OSBE stands for Open Source Browser Extensions. It is the open-source browser extension factory: a shared production system for turning focused ideas into useful, inspectable Chrome extensions.
 
-The brand should feel like an open workshop. Precise, useful, and visibly constructed. Never like security theatre.
+The brand should feel like an open factory floor. Precise, useful, and visibly constructed. Never like security theatre or an anonymous content mill.
 
 ## Brand idea
 
 ### Primary line
 
-> Small tools. Open source. No mystery.
+> The open-source browser extension factory.
 
-This is the public-facing OSBE promise. It is specific enough to be memorable and broad enough to hold the full extension catalogue.
+This is the public-facing category OSBE should own. It describes both the shipped catalogue and the system that produces it.
 
 ### Supporting line
 
-> Focused browser extensions with public source, plain-language permissions, and no hidden business model.
+> Focused ideas in. Inspectable extensions out.
+
+### Trust line
+
+> Small tools. Open source. No mystery.
+
+The previous primary line remains part of the brand. Use it when trust and product restraint matter more than explaining the factory category.
 
 ### Developer line
 
-> Fork one. Build your own.
+> Put an idea on the line.
 
 ### Closing line
 
-> The code is the product.
+> The factory is the code.
 
 ## Positioning
 
-OSBE is an open-source collection of focused browser extensions for people who want useful tools without opaque permissions or unnecessary product machinery.
+OSBE is an open-source browser extension factory. It combines a catalogue of focused Chrome extensions with the shared scaffolding, metadata, UI, artwork, checks, packaging, and release machinery used to ship them.
+
+The factory metaphor is about repeatable quality—not maximising output. OSBE does not mass-produce vague utilities. Every product still starts with one narrow browser problem and earns its place on the line.
 
 OSBE does not claim that open source makes software automatically safe. It makes the product inspectable:
 
@@ -55,6 +63,10 @@ Prefer explicit user action. When an extension must run automatically, name the 
 
 OSBE is a useful catalogue and a collection of working starting points. The foundation should make it easier to study, adapt, and ship an extension.
 
+### Repeatable
+
+The same production system applies to every extension: one purpose, declared access, canonical metadata, available automated checks, generated artwork, reproducible builds, and documented releases.
+
 ## Voice
 
 OSBE sounds calm, direct, technically literate, and slightly editorial.
@@ -66,6 +78,8 @@ Use:
 - “Requests access only to `youtube.com`.”
 - “Read the source or build it yourself.”
 - “Every permission is explained.”
+- “Five extensions off one production line.”
+- “The repository is the factory floor.”
 
 Avoid:
 
@@ -73,6 +87,8 @@ Avoid:
 - “Completely safe”
 - “Privacy guaranteed”
 - “The ultimate extension platform”
+- “AI-powered extension factory” unless AI is a concrete product capability
+- “Ship extensions at scale”
 - “Revolutionary”
 - fear-heavy claims about other extensions
 - vague verbs such as “optimise”, “streamline”, or “supercharge”
@@ -99,7 +115,7 @@ Every product page should answer:
 
 ## Visual idea
 
-The visual system is an open-source field manual:
+The visual system is an open-source field manual crossed with a clean factory schematic:
 
 - true paper white;
 - deep navy ink;
@@ -109,6 +125,7 @@ The visual system is an open-source field manual:
 - thin rules and source-line gutters;
 - asymmetrical editorial grids;
 - real manifests, permissions, and product screenshots as visual content.
+- production lines, station codes, output numbers, and quality gates that map to real repository machinery.
 
 The system should feel engineered but not cold. Product colour provides the energy.
 
@@ -231,15 +248,16 @@ Before approval, inspect every icon at:
 
 ## Website system
 
-The website is a catalogue and a trust document, not a generic marketing funnel.
+The website is a factory tour, catalogue, and trust document—not a generic marketing funnel.
 
 Page rhythm:
 
-1. Promise: “Small tools. Open source. No mystery.”
-2. Product signal: differentiated icons and a permission ledger.
-3. Catalogue: five tools and five clear jobs.
-4. Trust contract: source, permissions, data, and runtime.
-5. Developer invitation: fork one and build your own.
+1. Category: “The open-source browser extension factory.”
+2. Product signal: differentiated outputs and a permission ledger.
+3. Factory line: brief, scaffold, specify, verify, and ship.
+4. Catalogue: five extensions off the line.
+5. Quality record: source, permissions, data, and runtime.
+6. Developer invitation: put an idea on the line.
 
 Use open grids, rules, bands, and ledgers. Avoid wrapping every idea in a card.
 
