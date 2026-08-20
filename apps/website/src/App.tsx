@@ -7,10 +7,14 @@ type ExtensionConfig = {
   displayName: string
   hostPermissions: Array<{ name: string }>
   permissions: Array<{ name: string }>
+  remoteCode: {
+    used: boolean
+  }
   slug: string
   store: {
     storeId?: string
   }
+  surface: string
   website: {
     accent: string
     data: string
@@ -67,6 +71,11 @@ const storeItemCount = products.filter(
   (product) => product.config.store.storeId
 ).length
 const storeItemLabel = String(storeItemCount).padStart(2, "0")
+const surfaceCount = new Set(products.map((product) => product.config.surface))
+  .size
+const remoteCodeCount = products.filter(
+  (product) => product.config.remoteCode.used
+).length
 
 function hostLabel(name: string) {
   if (name === "<all_urls>") return "all sites"
@@ -76,19 +85,6 @@ function hostLabel(name: string) {
   } catch {
     return name
   }
-}
-
-function accessSummary(config: ExtensionConfig) {
-  const manifest =
-    config.permissions.length > 0 ? `${config.permissions.length}` : undefined
-  const hosts =
-    config.hostPermissions.length > 0
-      ? config.hostPermissions
-          .map((permission) => hostLabel(permission.name))
-          .join(", ")
-      : undefined
-
-  return [manifest, hosts].filter(Boolean).join(" + ") || "None"
 }
 
 const principles = [
@@ -151,6 +147,13 @@ const factoryStages = [
     label: "Ship",
     output: "chrome-mv3-prod.zip"
   }
+]
+
+const factoryFacts = [
+  { label: "extensions", value: products.length },
+  { label: "surfaces", value: surfaceCount },
+  { label: "store items", value: storeItemCount },
+  { label: "remote code", value: remoteCodeCount }
 ]
 
 function BrandMark({ compact = false }: { compact?: boolean }) {
@@ -284,32 +287,42 @@ function IconFan() {
   )
 }
 
-function PermissionLedger() {
+function FactoryRegister() {
   return (
-    <div className="ledger">
-      <div className="ledger-title">
-        <span>source &amp; permission ledger</span>
-        <span>manifest.json / v3</span>
+    <div className="factory-register">
+      <div className="factory-register-title">
+        <span>factory recipe / every extension</span>
+        <span>source: osbe monorepo</span>
       </div>
-      <div className="ledger-head" aria-hidden="true">
-        <span>Extension</span>
-        <span>Source</span>
-        <span>Browser access</span>
-        <span>Data</span>
-        <span>When it runs</span>
+      <ol className="factory-register-route">
+        {factoryStages.map((stage, index) => (
+          <li
+            key={stage.label}
+            style={
+              {
+                "--accent": products[index]?.accent ?? "var(--ink)"
+              } as React.CSSProperties
+            }>
+            <span>{stage.code}</span>
+            <i aria-hidden="true" />
+            <strong>{stage.label}</strong>
+          </li>
+        ))}
+      </ol>
+      <div className="factory-register-facts">
+        {factoryFacts.map((fact, index) => (
+          <div
+            key={fact.label}
+            style={
+              {
+                "--accent": products[index]?.accent ?? "var(--ink)"
+              } as React.CSSProperties
+            }>
+            <strong>{String(fact.value).padStart(2, "0")}</strong>
+            <span>{fact.label}</span>
+          </div>
+        ))}
       </div>
-      {products.map((product) => (
-        <div className="ledger-row" key={product.config.slug}>
-          <span>
-            <i style={{ background: product.accent }} />
-            {product.shortName}
-          </span>
-          <span>Public</span>
-          <span>{accessSummary(product.config)}</span>
-          <span>{product.data}</span>
-          <span>{product.trigger}</span>
-        </div>
-      ))}
     </div>
   )
 }
@@ -346,9 +359,9 @@ function Hero() {
         </div>
         <div className="hero-tools reveal">
           <IconFan />
-          <PermissionLedger />
-          <p className="ledger-note">
-            [ No accounts. No analytics. No remote code. ]
+          <FactoryRegister />
+          <p className="register-note">
+            [ One foundation. Five focused outputs. Built in the open. ]
           </p>
         </div>
       </section>
