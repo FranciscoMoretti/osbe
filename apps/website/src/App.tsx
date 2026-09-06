@@ -1,6 +1,8 @@
 import { ArrowRight, Check, Copy, Github, Menu, X } from "lucide-react"
 import { useEffect, useState } from "react"
 
+import factoryMachine from "./assets/factory-machine.webp"
+
 const repoUrl = "https://github.com/FranciscoMoretti/osbe"
 
 type ExtensionConfig = {
@@ -71,12 +73,6 @@ const storeItemCount = products.filter(
   (product) => product.config.store.storeId
 ).length
 const storeItemLabel = String(storeItemCount).padStart(2, "0")
-const surfaceCount = new Set(products.map((product) => product.config.surface))
-  .size
-const remoteCodeCount = products.filter(
-  (product) => product.config.remoteCode.used
-).length
-
 function hostLabel(name: string) {
   if (name === "<all_urls>") return "all sites"
 
@@ -147,13 +143,6 @@ const factoryStages = [
     label: "Ship",
     output: "chrome-mv3-prod.zip"
   }
-]
-
-const factoryFacts = [
-  { label: "extensions", value: products.length },
-  { label: "surfaces", value: surfaceCount },
-  { label: "store items", value: storeItemCount },
-  { label: "remote code", value: remoteCodeCount }
 ]
 
 function BrandMark({ compact = false }: { compact?: boolean }) {
@@ -249,78 +238,30 @@ function LineGutter() {
   )
 }
 
-function IconFan() {
+function FactoryMachine() {
   return (
-    <div className="factory-console">
-      <div className="factory-console-head" aria-hidden="true">
-        <span>OSBE / MONOREPO FACTORY FLOOR</span>
-        <span>{storeItemLabel} STORE ITEMS</span>
-      </div>
-      <div className="icon-fan" aria-label="Five extensions off the OSBE line">
+    <div className="factory-machine" aria-hidden="true">
+      <img
+        className="factory-machine-art"
+        src={factoryMachine}
+        alt=""
+        decoding="async"
+        width="1060"
+        height="940"
+      />
+      <div className="conveyor-outputs">
         {products.map((product, index) => (
-          <a
-            className="fan-item"
-            href={`#${product.config.slug}`}
+          <img
+            className="conveyor-output"
             key={product.config.slug}
+            src={product.icon}
+            alt=""
             style={
               {
-                "--accent": product.accent,
-                "--fan-index": index
+                "--output-index": index
               } as React.CSSProperties
-            }>
-            <span className="output-code" aria-hidden="true">
-              OUT-{String(index + 1).padStart(2, "0")}
-            </span>
-            <img src={product.icon} alt="" />
-            <span>{product.shortName}</span>
-          </a>
-        ))}
-      </div>
-      <div className="factory-console-foot" aria-hidden="true">
-        <span>FOCUSED INPUT</span>
-        <span>→</span>
-        <span>SHARED SYSTEM</span>
-        <span>→</span>
-        <span>INSTALLABLE OUTPUT</span>
-      </div>
-    </div>
-  )
-}
-
-function FactoryRegister() {
-  return (
-    <div className="factory-register">
-      <div className="factory-register-title">
-        <span>factory recipe / every extension</span>
-        <span>source: osbe monorepo</span>
-      </div>
-      <ol className="factory-register-route">
-        {factoryStages.map((stage, index) => (
-          <li
-            key={stage.label}
-            style={
-              {
-                "--accent": products[index]?.accent ?? "var(--ink)"
-              } as React.CSSProperties
-            }>
-            <span>{stage.code}</span>
-            <i aria-hidden="true" />
-            <strong>{stage.label}</strong>
-          </li>
-        ))}
-      </ol>
-      <div className="factory-register-facts">
-        {factoryFacts.map((fact, index) => (
-          <div
-            key={fact.label}
-            style={
-              {
-                "--accent": products[index]?.accent ?? "var(--ink)"
-              } as React.CSSProperties
-            }>
-            <strong>{String(fact.value).padStart(2, "0")}</strong>
-            <span>{fact.label}</span>
-          </div>
+            }
+          />
         ))}
       </div>
     </div>
@@ -358,11 +299,7 @@ function Hero() {
           </div>
         </div>
         <div className="hero-tools reveal">
-          <IconFan />
-          <FactoryRegister />
-          <p className="register-note">
-            [ One foundation. Five focused outputs. Built in the open. ]
-          </p>
+          <FactoryMachine />
         </div>
       </section>
       <div className="manifesto shell reveal">
