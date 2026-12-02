@@ -1,7 +1,7 @@
 {
   "name": "@osbe/site-blocker",
   "displayName": "OSBE Site Blocker",
-  "version": "0.0.3",
+  "version": "0.1.0",
   "description": "Block distracting websites and allow temporary access when you need it.",
   "author": "Fran",
   "scripts": {
@@ -52,6 +52,14 @@
           "<all_urls>"
         ]
       }
-    ]
+    ],
+    "content_security_policy": {
+      "sandbox": "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox; default-src 'self'; connect-src 'none'; object-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    },
+    "sandbox": {
+      "pages": [
+        "sandboxes/study-break.html"
+      ]
+    }
   }
 }

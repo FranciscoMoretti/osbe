@@ -1,6 +1,6 @@
 # OSBE Site Blocker Privacy Policy
 
-Last updated: July 11, 2026
+Last updated: December 2, 2026
 
 OSBE Site Blocker blocks websites selected by the user. It is designed to work
 locally without an account, analytics, advertising, or remote sync.
@@ -11,7 +11,7 @@ OSBE Site Blocker handles:
 
 - Website hostnames the user adds to the block list.
 - Rule settings, including enabled states, temporary-access timers, and the
-  global pause setting.
+  global pause and blocked-page study break settings.
 - Top-frame navigation URLs, so the extension can enforce the block list even
   for restored, cached, or client-side navigations. The popup also uses the
   active tab URL to show whether that website is currently blocked.
@@ -31,7 +31,8 @@ Navigation URLs are compared locally with the block list and are not stored.
 
 The block list, rule settings, and verification challenge are stored in the
 user's Chrome profile with `chrome.storage.local`. Navigation URLs are not
-stored.
+stored. Study break questions are bundled in the extension. Quiz answers and
+scores stay in the blocked page’s memory for the duration of the round.
 
 Users can delete individual rules in the dashboard. All extension data is also
 removed when the user clears the extension's storage or uninstalls the

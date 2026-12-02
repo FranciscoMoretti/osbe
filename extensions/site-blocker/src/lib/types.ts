@@ -8,6 +8,7 @@ export type BlockRule = {
 
 export type Settings = {
   paused: boolean
+  studyBreak?: boolean
 }
 
 export type AppState = {
