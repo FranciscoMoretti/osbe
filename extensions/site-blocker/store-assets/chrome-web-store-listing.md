@@ -40,6 +40,7 @@ WHAT YOU CAN DO
 - Import and export your block list as a JSON file.
 - Check whether the current tab is blocked from the toolbar popup.
 - See which rule caused a page to be blocked.
+- Optionally use blocked visits for a five-question Life in the UK study break. The offline bank contains 391 independently written practice questions.
 
 PRIVATE BY DESIGN
 
@@ -127,7 +128,7 @@ Displays a favicon beside each website so rules are easier to identify. The dash
 #### storage
 
 ```text
-Stores the user's block list, enabled states, temporary-access timers, global pause setting, and short-lived verification challenge in chrome.storage.local. This information stays in the user's Chrome profile.
+Stores the user's block list, enabled states, temporary-access timers, global pause and blocked-page settings, and short-lived verification challenge in chrome.storage.local. This information stays in the user's Chrome profile.
 ```
 
 #### webNavigation
@@ -190,6 +191,7 @@ No account, login, or credentials are required.
 5. Confirm reddit.com becomes accessible until the timer ends.
 6. Turn off global blocking and confirm rules remain listed but navigation is no longer blocked.
 7. Turn global blocking back on and confirm active rules resume blocking.
+8. Enable “Study break on blocked pages” in the dashboard and visit reddit.com. Answer all five practice questions, then select “Open dashboard” on the results screen. The quiz does not grant access to the blocked site.
 ```
 
 ## Distribution

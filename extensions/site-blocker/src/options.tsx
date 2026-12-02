@@ -1,5 +1,6 @@
 import {
   Ban,
+  BookOpen,
   Check,
   Clock3,
   FileDown,
@@ -267,6 +268,13 @@ function OptionsPage() {
     })
   }
 
+  async function setStudyBreakEnabled(enabled: boolean) {
+    await commitState({
+      ...state,
+      settings: { ...state.settings, studyBreak: enabled }
+    })
+  }
+
   async function grantTemporaryAccess(rule: BlockRule, minutes: number) {
     await updateRule(rule.id, {
       overrideUntil: Date.now() + minutes * 60000
@@ -448,6 +456,26 @@ function OptionsPage() {
                   aria-label="Global blocking"
                   checked={!state.settings.paused}
                   onCheckedChange={setBlockingEnabled}
+                />
+              </label>
+              <label className="osbe-global-rail shadow-none">
+                <span className="osbe-global-icon">
+                  <BookOpen />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="osbe-global-title">
+                    Study break on blocked pages
+                  </span>
+                  <span className="osbe-global-copy">
+                    Practise five Life in the UK questions before the page
+                    offers to open the dashboard.
+                  </span>
+                </span>
+                <Switch
+                  aria-label="Study break on blocked pages"
+                  checked={state.settings.studyBreak === true}
+                  disabled={!loaded}
+                  onCheckedChange={setStudyBreakEnabled}
                 />
               </label>
               <CardHeader className="osbe-list-header">

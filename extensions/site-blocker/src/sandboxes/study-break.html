@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Life in the UK practice</title>
+  </head>
+  <body>
+    <div class="layout">
+      <header class="cover">
+        <div class="cover-top">
+          <p class="brand">
+            <img id="brand-icon" alt="" width="32" height="32" />
+            OSBE Site Blocker
+          </p>
+          <p class="blocked">Site blocked</p>
+        </div>
+        <div class="cover-title">
+          <p class="kicker">Study break</p>
+          <h1>Life in the UK</h1>
+          <p class="deck" id="bank-size">Five practice questions</p>
+        </div>
+        <div class="postcard" aria-hidden="true">
+          <img id="westminster" alt="" width="850" height="1062" />
+          <span class="spark">✦</span>
+        </div>
+      </header>
+      <main class="workbook">
+        <section id="round" class="exercise" aria-label="Practice quiz">
+          <div class="progress">
+            <span id="step"></span>
+            <progress id="progress" aria-labelledby="step"></progress>
+          </div>
+          <h2 id="question" tabindex="-1"></h2>
+          <p id="instructions" class="deck" hidden></p>
+          <div
+            id="answers"
+            role="group"
+            aria-labelledby="question"
+            aria-describedby="instructions"></div>
+          <button id="check" class="primary" type="button" disabled hidden>
+            Check answers
+          </button>
+          <div id="feedback" role="status" class="feedback" hidden>
+            <strong id="verdict"></strong>
+            <p id="explanation"></p>
+            <a
+              href="https://www.gov.uk/life-in-the-uk-test"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Official study guidance <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <button id="next" class="primary" type="button" hidden>
+            Next question <span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section id="complete" class="exercise results" hidden>
+          <p class="kicker">Practice complete</p>
+          <h2 id="score" tabindex="-1">
+            <span id="score-value"></span
+            ><span class="score-divider" aria-hidden="true">/</span
+            ><span id="score-total"></span>
+          </h2>
+          <p class="result-note">
+            <strong>Correct answers.</strong> This site is still blocked.
+          </p>
+          <div class="finish-actions">
+            <button id="dashboard" class="primary" type="button">
+              Open dashboard <span aria-hidden="true">↗</span>
+            </button>
+            <button id="restart" class="secondary" type="button">
+              Try again
+            </button>
+          </div>
+          <p id="dashboard-status" role="status" hidden></p>
+          <details class="credits">
+            <summary>Question bank credits</summary>
+            <p>
+              <a
+                href="https://github.com/SahirVhora/life-in-uk-test"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Life in the UK Test Practice</a
+              >
+              by Sahir Vhora. Independent practice questions under the MIT
+              licence.
+            </p>
+            <pre id="question-license"></pre>
+          </details>
+          <a
+            class="study-link"
+            href="https://www.gov.uk/life-in-the-uk-test"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Official study guidance <span aria-hidden="true">↗</span></a
+          >
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

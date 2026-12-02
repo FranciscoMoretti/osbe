@@ -10,6 +10,13 @@ OSBE Site Blocker is a local-first Chrome MV3 extension for blocking distracting
 - Pause all blocking globally from the dashboard.
 - Popup shows current status and links to the dashboard. It does not include pause, disable, or override controls.
 - Blocked page explains the block and links to the dashboard. It does not include override controls.
+- Turn on **Study break on blocked pages** in the dashboard to practise five Life in the UK questions on each blocked visit. The results screen offers the dashboard link.
+
+The offline study bank contains 391 independent practice questions by
+[Sahir Vhora](https://github.com/SahirVhora/life-in-uk-test/tree/ae1221339474ab5b0bceb6565c80e6a187836304),
+used under the [MIT licence](src/study-break/LICENSE.txt). The extension includes
+all five topics and supports both single- and two-answer questions. For the
+official handbook and preparation materials, see the [GOV.UK test guide](https://www.gov.uk/life-in-the-uk-test).
 
 ## Website Rules
 
