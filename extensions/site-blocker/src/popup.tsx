@@ -16,13 +16,15 @@ import { PopupShell, StatusPanel } from "@osbe/ui/components/extension-shell"
 import iconUrl from "data-base64:../assets/icon.png"
 
 import { findMatchingRule } from "~/lib/matcher"
-import { readState, subscribeToStateChanges } from "~/lib/storage"
+import { readState, subscribeToStateChanges, writeState } from "~/lib/storage"
 import { DEFAULT_STATE, type AppState } from "~/lib/types"
 
 function IndexPopup() {
   const [state, setState] = useState<AppState>(DEFAULT_STATE)
   const [currentUrl, setCurrentUrl] = useState("")
   const [loaded, setLoaded] = useState(false)
+  const [resuming, setResuming] = useState(false)
+  const [resumeError, setResumeError] = useState(false)
 
   useEffect(() => {
     readState().then((nextState) => {
@@ -41,6 +43,26 @@ function IndexPopup() {
     () => (currentUrl ? findMatchingRule(state, currentUrl) : null),
     [currentUrl, state]
   )
+
+  async function resumeBlocking() {
+    setResuming(true)
+    setResumeError(false)
+
+    try {
+      const current = await readState()
+      const updated = await writeState({
+        ...current,
+        settings: { ...current.settings, paused: false }
+      })
+      setState(updated)
+    } catch {
+      setResumeError(true)
+    } finally {
+      setResuming(false)
+    }
+  }
+
+  const showResume = state.settings.paused || resuming
 
   const status = state.settings.paused
     ? {
@@ -75,16 +97,33 @@ function IndexPopup() {
       />
 
       <StatusPanel
+        aria-live="polite"
         description={status.detail}
         icon={status.icon}
         title={status.label}
         tone={status.tone}
       />
 
-      <Button className="mt-4 w-full" onClick={openDashboard} type="button">
-        <ExternalLink data-icon="inline-start" />
-        Open dashboard
-      </Button>
+      <div className="mt-4 grid gap-2">
+        {showResume ? (
+          <Button disabled={resuming} onClick={resumeBlocking} type="button">
+            <ShieldCheck data-icon="inline-start" />
+            {resuming ? "Resuming blocking…" : "Resume blocking"}
+          </Button>
+        ) : null}
+        {resumeError ? (
+          <p className="text-sm text-destructive" role="alert">
+            Couldn’t resume blocking. Try again.
+          </p>
+        ) : null}
+        <Button
+          onClick={openDashboard}
+          type="button"
+          variant={showResume ? "outline" : "default"}>
+          <ExternalLink data-icon="inline-start" />
+          Open dashboard
+        </Button>
+      </div>
     </PopupShell>
   )
 }
