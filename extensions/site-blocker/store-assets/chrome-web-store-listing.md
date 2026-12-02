@@ -34,7 +34,7 @@ Add a website once and OSBE Site Blocker blocks every page on that domain and it
 WHAT YOU CAN DO
 
 - Add, edit, disable, or remove blocked websites.
-- Pause all blocking without losing your list.
+- Pause all blocking from the dashboard and resume it from the toolbar popup.
 - Allow access to one website for 5, 10, 15, or 30 minutes.
 - Create more-specific exceptions, such as blocking google.com while allowing mail.google.com.
 - Import and export your block list as a JSON file.
@@ -190,7 +190,7 @@ No account, login, or credentials are required.
 4. Return to the dashboard and grant reddit.com temporary access for 5 minutes.
 5. Confirm reddit.com becomes accessible until the timer ends.
 6. Turn off global blocking and confirm rules remain listed but navigation is no longer blocked.
-7. Turn global blocking back on and confirm active rules resume blocking.
+7. Open the toolbar popup while blocking is paused. Select “Resume blocking” and confirm active rules resume blocking.
 8. Enable “Study break on blocked pages” in the dashboard and visit reddit.com. Answer all five practice questions, then select “Open dashboard” on the results screen. The quiz does not grant access to the blocked site.
 ```
 

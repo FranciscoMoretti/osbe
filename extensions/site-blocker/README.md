@@ -7,8 +7,8 @@ OSBE Site Blocker is a local-first Chrome MV3 extension for blocking distracting
 - Blocking is active by default.
 - Add, edit, delete, enable, and disable local block rules.
 - Temporarily allow access for 5, 10, 15, or 30 minutes from the dashboard only.
-- Pause all blocking globally from the dashboard.
-- Popup shows current status and links to the dashboard. It does not include pause, disable, or override controls.
+- Pause all blocking globally from the dashboard, and resume it from the dashboard or toolbar popup.
+- Popup shows current status and links to the dashboard.
 - Blocked page explains the block and links to the dashboard. It does not include override controls.
 - Turn on **Study break on blocked pages** in the dashboard to practise five Life in the UK questions on each blocked visit. The results screen offers the dashboard link.
 
