@@ -12,5 +12,6 @@ jobs:
     uses: ./.github/workflows/_submit-extension.yml
     with:
       extension: site-blocker
+      cancel_pending_submission: true
     secrets:
       submit_keys: ${{ secrets.SITE_BLOCKER_SUBMIT_KEYS }}

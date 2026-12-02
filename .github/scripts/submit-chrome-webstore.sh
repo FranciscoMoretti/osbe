@@ -55,7 +55,65 @@ fi
 
 access_token="$(jq -r '.access_token' "$token_response")"
 
+status_url="https://chromewebstore.googleapis.com/v2/publishers/${publisher_id}/items/${extension_id}:fetchStatus"
+fetch_status() {
+  curl -fsS -H "Authorization: Bearer ${access_token}" "$status_url"
+}
+
+print_status() {
+  jq '{
+    published: (.publishedItemRevisionStatus | {state, versions: [.distributionChannels[]?.crxVersion]}),
+    submitted: (.submittedItemRevisionStatus | {state, versions: [.distributionChannels[]?.crxVersion]}),
+    takenDown: (.takenDown // false),
+    warned: (.warned // false)
+  }'
+}
+
+replace_pending=false
 if [ "${CANCEL_PENDING_SUBMISSION:-false}" = "true" ]; then
+  if [ "$CONFIG_PATH" != "extensions/site-blocker/extension.config.json" ] ||
+     [ "$(unzip -p "$ZIP_PATH" manifest.json | jq -r .version)" != "0.1.1" ]; then
+    echo "Expected the Site Blocker 0.1.1 package"
+    exit 1
+  fi
+
+  store_status="$(fetch_status)"
+  echo "Chrome Web Store status before submission:"
+  print_status <<< "$store_status"
+
+  published_version="$(jq -r '.publishedItemRevisionStatus.distributionChannels[0].crxVersion // ""' <<< "$store_status")"
+  submitted_version="$(jq -r '.submittedItemRevisionStatus.distributionChannels[0].crxVersion // ""' <<< "$store_status")"
+  submitted_state="$(jq -r '.submittedItemRevisionStatus.state // ""' <<< "$store_status")"
+
+  if [ "$published_version" = "0.1.1" ] ||
+     { [ "$submitted_version" = "0.1.1" ] && [ "$submitted_state" = "PENDING_REVIEW" ]; }; then
+    echo "Site Blocker 0.1.1 is already published or in review"
+    exit 0
+  fi
+
+  if jq -e '.takenDown == true or .warned == true' <<< "$store_status" > /dev/null; then
+    echo "The store reports a policy warning or takedown"
+    exit 1
+  fi
+
+  case "$submitted_state" in
+    PENDING_REVIEW)
+      if [ "$submitted_version" != "0.1.0" ]; then
+        echo "Only the previous Site Blocker 0.1.0 review can be replaced"
+        exit 1
+      fi
+      replace_pending=true
+      ;;
+    ""|CANCELLED|PUBLISHED)
+      ;;
+    *)
+      echo "The submitted revision is in state $submitted_state"
+      exit 1
+      ;;
+  esac
+fi
+
+if [ "$replace_pending" = "true" ]; then
   cancel_response="$(mktemp)"
   cancel_status="$(
     curl -sS -o "$cancel_response" -w "%{http_code}" \
@@ -113,6 +171,10 @@ echo "Chrome Web Store publish response (${publish_status}):"
 jq . "$publish_response" || cat "$publish_response"
 
 if jq -e '.status | index("OK") or index("ITEM_PENDING_REVIEW")' "$publish_response" > /dev/null; then
+  if store_status="$(fetch_status)"; then
+    echo "Chrome Web Store status after submission:"
+    print_status <<< "$store_status"
+  fi
   exit 0
 fi
 
