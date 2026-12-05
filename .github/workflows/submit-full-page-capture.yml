@@ -1,16 +1,45 @@
-name: "Submit OSBE Full Page Capture to Web Store"
+name: "Verify OSBE 0.1.0 store status"
 
 on:
   workflow_dispatch:
 
-concurrency:
-  group: submit-full-page-capture
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  submit:
-    uses: ./.github/workflows/_submit-extension.yml
-    with:
-      extension: full-page-capture
-    secrets:
-      submit_keys: ${{ secrets.FULL_PAGE_CAPTURE_SUBMIT_KEYS || secrets.SUBMIT_KEYS }}
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report published and submitted versions
+        env:
+          SUBMIT_KEYS: ${{ secrets.SUBMIT_KEYS }}
+        run: |
+          set -euo pipefail
+          client_id="$(jq -er '.chrome.clientId' <<< "$SUBMIT_KEYS")"
+          client_secret="$(jq -er '.chrome.clientSecret' <<< "$SUBMIT_KEYS")"
+          refresh_token="$(jq -er '.chrome.refreshToken' <<< "$SUBMIT_KEYS")"
+          store_token="$(
+            curl -fsS 'https://oauth2.googleapis.com/token' \
+              --data-urlencode "client_id=${client_id}" \
+              --data-urlencode "client_secret=${client_secret}" \
+              --data-urlencode "refresh_token=${refresh_token}" \
+              --data-urlencode 'grant_type=refresh_token' |
+            jq -er '.access_token'
+          )"
+
+          publisher_id='cb34bb3b-8b83-4527-99df-ec17a12d952c'
+          while read -r extension item_id; do
+            curl -fsS -H "Authorization: Bearer ${store_token}" \
+              "https://chromewebstore.googleapis.com/v2/publishers/${publisher_id}/items/${item_id}:fetchStatus" |
+              jq -c --arg extension "$extension" '{
+                extension: $extension,
+                published: (.publishedItemRevisionStatus | {state, versions: [.distributionChannels[]?.crxVersion]}),
+                submitted: (.submittedItemRevisionStatus | {state, versions: [.distributionChannels[]?.crxVersion]}),
+                takenDown: (.takenDown // false),
+                warned: (.warned // false)
+              }'
+          done <<'ITEMS'
+          full-page-capture balnbaioojcljaepfbnmcalphndfnfjm
+          markdown-clipper hijgngliofllfijnhkjdhjmeaicdplim
+          window-resizer hepffihmlbanfkibiacnhenmlbeohjaf
+          youtube-shorts-remover ggbofifdkhmddbcccefgdkhaglnbdino
+          ITEMS
