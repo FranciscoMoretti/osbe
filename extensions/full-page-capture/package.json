@@ -1,7 +1,7 @@
 {
   "name": "@osbe/full-page-capture",
   "displayName": "OSBE Full Page Capture",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Capture complete web pages as full-height PNG images or paginated PDF files.",
   "author": "Fran",
   "scripts": {

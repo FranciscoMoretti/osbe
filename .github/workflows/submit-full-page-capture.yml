@@ -13,4 +13,4 @@ jobs:
     with:
       extension: full-page-capture
     secrets:
-      submit_keys: ${{ secrets.FULL_PAGE_CAPTURE_SUBMIT_KEYS }}
+      submit_keys: ${{ secrets.FULL_PAGE_CAPTURE_SUBMIT_KEYS || secrets.SUBMIT_KEYS }}

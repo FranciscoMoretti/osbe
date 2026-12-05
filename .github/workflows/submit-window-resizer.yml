@@ -13,4 +13,4 @@ jobs:
     with:
       extension: window-resizer
     secrets:
-      submit_keys: ${{ secrets.WINDOW_RESIZER_SUBMIT_KEYS }}
+      submit_keys: ${{ secrets.WINDOW_RESIZER_SUBMIT_KEYS || secrets.SUBMIT_KEYS }}
