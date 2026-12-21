@@ -1,6 +1,6 @@
 import { ExternalLink, ShieldX } from "lucide-react"
 import * as React from "react"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 import "~style.css"
 
@@ -9,6 +9,8 @@ import { Button } from "@osbe/ui/components/button"
 
 import { readState, subscribeToStateChanges } from "~/lib/storage"
 import { DEFAULT_STATE, type AppState } from "~/lib/types"
+
+import { ExperienceFrame } from "../experience-frame"
 
 function BlockedPage() {
   const [state, setState] = useState<AppState>(DEFAULT_STATE)
@@ -47,8 +49,19 @@ function BlockedPage() {
     }
   }, [])
 
-  if (!ready) return null
-  if (state.settings.studyBreak === true) return <StudyBreak />
+  const [failed, setFailed] = useState<string>()
+  const experience = state.settings.experience
+  useEffect(() => setFailed(undefined), [experience?.url])
+  if (!ready || window.top !== window) return null
+  if (experience && failed !== experience.url) {
+    return (
+      <ExperienceFrame
+        key={experience.url}
+        value={experience}
+        onFailure={() => setFailed(experience.url)}
+      />
+    )
+  }
 
   return (
     <main className="osbe-blocked-page">
@@ -86,47 +99,6 @@ function BlockedPage() {
         </Button>
       </section>
     </main>
-  )
-}
-
-function StudyBreak() {
-  const frame = useRef<HTMLIFrameElement>(null)
-  const [revision] = useState(() => crypto.randomUUID())
-
-  useEffect(() => {
-    let complete = false
-    function onMessage(event: MessageEvent) {
-      const child = frame.current?.contentWindow
-      if (
-        !child ||
-        event.source !== child ||
-        event.origin !== "null" ||
-        event.data?.revision !== revision
-      ) {
-        return
-      }
-      if (event.data.type === "activity-complete") complete = true
-      if (event.data.type === "activity-restart") complete = false
-      if (event.data.type === "open-dashboard" && complete) {
-        void openOptionsPage().catch(() => {
-          child.postMessage({ type: "dashboard-unavailable" }, "*")
-        })
-      }
-    }
-    window.addEventListener("message", onMessage)
-    return () => window.removeEventListener("message", onMessage)
-  }, [revision])
-
-  return (
-    <iframe
-      ref={frame}
-      className="block h-dvh w-full border-0"
-      title="Life in the UK study break"
-      src={chrome.runtime.getURL(
-        `sandboxes/study-break.html?revision=${revision}`
-      )}
-      sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-    />
   )
 }
 

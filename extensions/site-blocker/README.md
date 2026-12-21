@@ -10,13 +10,26 @@ OSBE Site Blocker is a local-first Chrome MV3 extension for blocking distracting
 - Pause all blocking globally from the dashboard, and resume it from the dashboard or toolbar popup.
 - Popup shows current status and links to the dashboard.
 - Blocked page explains the block and links to the dashboard. It does not include override controls.
-- Turn on **Study break on blocked pages** in the dashboard to practise five Life in the UK questions on each blocked visit. The results screen offers the dashboard link.
+- Choose **Blocked page → Customize** to preview a custom page or use [Stoic](https://osbe-stoic.vercel.app/). The local page remains the default, including after upgrades.
 
-The offline study bank contains 391 independent practice questions by
-[Sahir Vhora](https://github.com/SahirVhora/life-in-uk-test/tree/ae1221339474ab5b0bceb6565c80e6a187836304),
-used under the [MIT licence](src/study-break/LICENSE.txt). The extension includes
-all five topics and supports both single- and two-answer questions. For the
-official handbook and preparation materials, see the [GOV.UK test guide](https://www.gov.uk/life-in-the-uk-test).
+## Custom pages
+
+Enter an embeddable HTTPS URL (HTTP also works on localhost for development).
+Each blocked visit loads the page in a full-window sandbox without a referrer.
+Previewing or visiting it makes a normal request to your chosen site. Choose a
+site you trust. Do not put passwords or private tokens in the URL. If loading
+fails or takes more than 12 seconds, the local blocked page takes over.
+
+For interactive pages you can hide the dashboard button until completion.
+Send this from the configured origin in the embedded page when finished.
+
+```js
+window.parent.postMessage({ type: "osbe:activity-complete" }, "*")
+```
+
+Only the selected frame and origin can reveal the link. This never changes a
+rule or grants access. Sites that redirect to another origin cannot signal
+completion. The toolbar dashboard remains available at all times.
 
 ## Website Rules
 
@@ -99,7 +112,8 @@ Web history disclosure:
 Handles user-entered website hostnames and top-frame navigation URLs locally to apply blocking rules and show current-site status. Navigation URLs are not stored or transmitted to OSBE or a centralized favicon service. When the dashboard is open, it may request `/favicon.ico` directly from a listed website with no referrer.
 
 External connection disclosure:
+Optional custom pages receive normal web requests on preview and blocked visits without the blocked address or rule.
 Allows `osbe.dev` to verify an installed OSBE extension only after the user starts verification. The response contains the extension name, version, runtime ID, and a short-lived challenge; it does not include block rules, browsing activity, or settings.
 
 Remote code:
-No remote code is used.
+All extension logic is bundled. Optional websites run in sandboxed cross-origin frames without extension APIs.

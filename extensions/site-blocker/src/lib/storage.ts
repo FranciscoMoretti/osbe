@@ -1,3 +1,4 @@
+import { parseExperience } from "./experience"
 import { sendExtensionRequest } from "@osbe/extension-kit/messaging"
 import {
   createBrowserStorageAdapter,
@@ -108,8 +109,8 @@ function normalizeState(value: unknown): AppState {
 
   return {
     settings: {
-      ...DEFAULT_STATE.settings,
-      ...(state.settings || {})
+      paused: state.settings?.paused === true,
+      experience: parseExperience(state.settings?.experience)
     },
     rules
   }

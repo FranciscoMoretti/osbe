@@ -40,7 +40,7 @@ WHAT YOU CAN DO
 - Import and export your block list as a JSON file.
 - Check whether the current tab is blocked from the toolbar popup.
 - See which rule caused a page to be blocked.
-- Optionally use blocked visits for a five-question Life in the UK study break. The offline bank contains 391 independently written practice questions.
+- Choose a custom blocked page such as Stoic or keep the local default. Previewing or loading a custom page contacts that site without sending the blocked address.
 
 PRIVATE BY DESIGN
 
@@ -134,7 +134,7 @@ Stores the user's block list, enabled states, temporary-access timers, global pa
 #### webNavigation
 
 ```text
-Observes top-frame navigation events locally so blocked sites are still redirected when a browser-restored, cached, or client-side navigation does not produce the main-frame request handled by the declarative rule. Navigation URLs are not stored or transmitted.
+Checks whether the optional custom frame loaded and observes top-frame navigation events locally so blocked sites are still redirected when a browser-restored, cached, or client-side navigation does not produce the main-frame request handled by the declarative rule. Navigation URLs are not stored or transmitted.
 ```
 
 #### <all_urls>
@@ -148,7 +148,7 @@ The user can add any website to the block list. Access to all URLs is required s
 Select `No` and use:
 
 ```text
-The extension does not use remote code. All executable JavaScript and CSS is included in the submitted package.
+All extension logic is packaged locally. Optional user-selected sites run in sandboxed cross-origin frames without extension APIs. A completion message from the configured frame and origin can reveal a dashboard link but cannot change blocking.
 ```
 
 ### Data Types
@@ -191,7 +191,7 @@ No account, login, or credentials are required.
 5. Confirm reddit.com becomes accessible until the timer ends.
 6. Turn off global blocking and confirm rules remain listed but navigation is no longer blocked.
 7. Open the toolbar popup while blocking is paused. Select “Resume blocking” and confirm active rules resume blocking.
-8. Enable “Study break on blocked pages” in the dashboard and visit reddit.com. Answer all five practice questions, then select “Open dashboard” on the results screen. The quiz does not grant access to the blocked site.
+8. Choose Blocked page → Customize → Use Stoic. Preview, save, and revisit reddit.com. Select Next quote to change both the quote and landscape. The dashboard remains available from the toolbar. The site stays blocked. Select Default OSBE page and save to restore the local screen.
 ```
 
 ## Distribution
