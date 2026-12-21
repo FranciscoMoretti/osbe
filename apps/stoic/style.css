@@ -27,22 +27,8 @@ body {
 }
 #landscape img {
   object-fit: cover;
-  visibility: hidden;
-  filter: saturate(0.65) blur(2px);
+  filter: saturate(0.86) blur(1px);
   transform: scale(1.015);
-}
-#landscape img.active {
-  visibility: visible;
-}
-@media (prefers-reduced-motion: no-preference) {
-  #landscape img.active {
-    animation: reveal 480ms ease-out;
-  }
-}
-@keyframes reveal {
-  from {
-    opacity: 0.8;
-  }
 }
 #landscape:after {
   content: "";
@@ -50,7 +36,7 @@ body {
       ellipse at center,
       #090f12cc,
       #0b1117a6 58%,
-      #0a10165c
+      #0a10163b
     ),
     linear-gradient(0deg, #060d1466, transparent 70%);
 }
