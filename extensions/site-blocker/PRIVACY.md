@@ -1,6 +1,6 @@
 # OSBE Site Blocker Privacy Policy
 
-Last updated: December 2, 2026
+Last updated: December 21, 2026
 
 OSBE Site Blocker blocks websites selected by the user. It is designed to work
 locally without an account, analytics, advertising, or remote sync.
@@ -11,7 +11,7 @@ OSBE Site Blocker handles:
 
 - Website hostnames the user adds to the block list.
 - Rule settings, including enabled states, temporary-access timers, and the
-  global pause and blocked-page study break settings.
+  global pause, optional custom page URL and completion preference.
 - Top-frame navigation URLs, so the extension can enforce the block list even
   for restored, cached, or client-side navigations. The popup also uses the
   active tab URL to show whether that website is currently blocked.
@@ -31,14 +31,19 @@ Navigation URLs are compared locally with the block list and are not stored.
 
 The block list, rule settings, and verification challenge are stored in the
 user's Chrome profile with `chrome.storage.local`. Navigation URLs are not
-stored. Study break questions are bundled in the extension. Quiz answers and
-scores stay in the blocked page’s memory for the duration of the round.
+stored. The custom page URL is not included in exported block lists.
 
 Users can delete individual rules in the dashboard. All extension data is also
 removed when the user clears the extension's storage or uninstalls the
 extension.
 
 ## Transmission And Sharing
+
+With a custom page enabled, each blocked visit loads that site. Previewing it
+also contacts the site. It can see your IP address, visit time, the configured
+URL and any cookies available to it. Its own privacy policy applies. The
+extension sends no referrer, blocked address, matched rule or list. Choose
+the default page in the dashboard to stop these requests.
 
 OSBE Site Blocker does not transmit the block list, rule settings, active tab
 URL, or browsing activity to OSBE or a centralized favicon service. To display
@@ -53,8 +58,10 @@ blocking.
 
 ## Remote Code
 
-The extension does not use remote code. All executable code is included in the
-Chrome Web Store package.
+All extension logic ships in the Chrome Web Store package. A chosen website
+can run its own scripts in an isolated, sandboxed frame without extension APIs.
+A completion message from that frame and origin can reveal a dashboard link.
+It cannot change blocking rules.
 
 ## Limited Use
 

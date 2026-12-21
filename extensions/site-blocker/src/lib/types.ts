@@ -6,9 +6,11 @@ export type BlockRule = {
   createdAt: number
 }
 
+export type Experience = { url: string; waitForCompletion: boolean }
+
 export type Settings = {
   paused: boolean
-  studyBreak?: boolean
+  experience?: Experience
 }
 
 export type AppState = {

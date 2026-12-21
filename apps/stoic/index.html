@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stoic · A moment to pause</title>
+    <link rel="icon" href="sun.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div id="landscape" aria-hidden="true"></div>
+    <header><img src="sun.svg" width="31" alt="" />Stoic</header>
+    <main>
+      <article aria-live="polite">
+        <h1></h1>
+        <p id="source"></p>
+      </article>
+      <div id="actions">
+        <button id="next">
+          Next quote
+          <svg
+            width="22"
+            height="18"
+            viewBox="0 0 22 18"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.5">
+            <path d="M1 9H20M13 2l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </main>
+  </body>
+</html>

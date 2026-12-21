@@ -1,6 +1,5 @@
 import {
   Ban,
-  BookOpen,
   Check,
   Clock3,
   FileDown,
@@ -83,6 +82,8 @@ import {
   type BlockingRulesStatus
 } from "~/lib/types"
 import { createId } from "~/lib/utils"
+
+import { ExperienceSettings } from "./experience-settings"
 
 const OVERRIDE_MINUTES = [5, 10, 15, 30]
 
@@ -265,13 +266,6 @@ function OptionsPage() {
         ...state.settings,
         paused: !enabled
       }
-    })
-  }
-
-  async function setStudyBreakEnabled(enabled: boolean) {
-    await commitState({
-      ...state,
-      settings: { ...state.settings, studyBreak: enabled }
     })
   }
 
@@ -458,26 +452,16 @@ function OptionsPage() {
                   onCheckedChange={setBlockingEnabled}
                 />
               </label>
-              <label className="osbe-global-rail shadow-none">
-                <span className="osbe-global-icon">
-                  <BookOpen />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="osbe-global-title">
-                    Study break on blocked pages
-                  </span>
-                  <span className="osbe-global-copy">
-                    Practise five Life in the UK questions before the page
-                    offers to open the dashboard.
-                  </span>
-                </span>
-                <Switch
-                  aria-label="Study break on blocked pages"
-                  checked={state.settings.studyBreak === true}
-                  disabled={!loaded}
-                  onCheckedChange={setStudyBreakEnabled}
-                />
-              </label>
+              <ExperienceSettings
+                disabled={!loaded}
+                value={state.settings.experience}
+                onSave={async (experience) => {
+                  await commitState({
+                    ...state,
+                    settings: { ...state.settings, experience }
+                  })
+                }}
+              />
               <CardHeader className="osbe-list-header">
                 <div>
                   <CardTitle>Blocked Items</CardTitle>
