@@ -68,7 +68,8 @@ h1 {
   text-wrap: balance;
 }
 #source {
-  font-size: clamp(17px, 1.55vw, 26px);
+  text-wrap: balance;
+  font-size: clamp(16px, 1.4vw, 24px);
   margin: 0;
   color: #ffe4ac;
 }
@@ -81,6 +82,7 @@ h1 {
   margin: clamp(18px, 3.5vh, 48px) auto;
 }
 #source i {
+  white-space: nowrap;
   font-size: 0.94em;
   color: #fff3dcde;
 }

@@ -1,143 +1,240 @@
-// Public domain translations by George Long and Elizabeth Carter.
-const classics = [
-  [
-    "Some things are in our control and others not.",
-    "Epictetus",
-    "Enchiridion"
-  ],
-  [
-    "Do not act as if thou wert going to live ten thousand years.",
-    "Marcus Aurelius",
-    "Meditations IV"
-  ],
-  [
-    "If it is not right, do not do it: if it is not true, do not say it.",
-    "Marcus Aurelius",
-    "Meditations XII"
-  ],
-  [
-    "The best way of avenging thyself is not to become like the wrong doer.",
-    "Marcus Aurelius",
-    "Meditations VI"
-  ],
-  [
-    "All things are change, yet we need not fear anything new.",
-    "Marcus Aurelius",
-    "Meditations VIII"
-  ],
-  [
-    "If a man is mistaken, instruct him kindly and show him his error.",
-    "Marcus Aurelius",
-    "Meditations X"
-  ],
-  [
-    "When you are going about any action, remind yourself what nature the action is.",
-    "Epictetus",
-    "Enchiridion"
-  ],
-  [
-    "While thou livest, while it is in thy power, be good.",
-    "Marcus Aurelius",
-    "Meditations IV"
-  ],
-  [
-    "Practise thyself even in the things which thou despairest of accomplishing.",
-    "Marcus Aurelius",
-    "Meditations XII"
-  ],
-  [
-    "Neither worse then nor better is a thing made by being praised.",
-    "Marcus Aurelius",
-    "Meditations IV"
-  ],
-  [
-    "Consider that everything is opinion, and opinion is in thy power.",
-    "Marcus Aurelius",
-    "Meditations XII"
-  ],
-  [
-    "The universe is transformation: life is opinion.",
-    "Marcus Aurelius",
-    "Meditations IV"
-  ]
+// Modern paraphrases. Each group moves between the three authors.
+const marcus = (section, text) => [
+  text,
+  "Marcus Aurelius",
+  "Meditations " + section
+]
+const epictetus = (chapter, text) => [
+  text,
+  "Epictetus",
+  "Enchiridion " + chapter
+]
+const seneca = (letter, text) => [
+  text,
+  "Seneca",
+  "Letter " + letter + " to Lucilius"
 ]
 
-// Original writing, separate from the public-domain translations.
-const pauses = [
-  "You can rest while there are still things to do.",
-  "Let your eyes settle on the farthest thing you can see.",
-  "You can miss someone and send the first hello.",
-  "One small promise kept to yourself counts.",
-  "A thought can pass through without becoming a plan.",
+const readings = [
+  epictetus(
+    34,
+    "When pleasure calls, let it wait. Picture how you’ll feel afterward."
+  ),
+  marcus("10.16", "You’ve spent enough time defining a good person. Be one."),
+  seneca(1, "Time is the one loan even a grateful borrower can never repay."),
 
-  "Feel the weight of your feet on the floor.",
-  "Give yourself the patience you give a friend looking for words.",
-  "There’s time to taste the first sip.",
-  "You get to change your mind after a good night’s sleep.",
-  "Some days, getting started means clearing a little space.",
+  epictetus(1, "Your choices are yours. What people make of them is theirs."),
+  marcus(
+    "4.49",
+    "Be the headland. Let the waves spend themselves against you."
+  ),
+  seneca(7, "Keep company with people who help you grow. Return the favour."),
 
-  "Leave a little room in the day for something unplanned.",
-  "Your shoulders can come down now.",
-  "A quiet thank-you can travel a long way.",
-  "Let the first draft be a little clumsy.",
-  "There’s a sound in the room you may have stopped hearing.",
+  epictetus(45, "You saw how much he drank. His motives are still unknown."),
+  marcus(
+    "2.5",
+    "Give this act the care you would give the last act of your life."
+  ),
+  seneca(
+    28,
+    "You took yourself along. Why expect a new sky to cure an old worry?"
+  ),
 
-  "A difficult morning can still have a gentle afternoon.",
-  "Give the person in front of you the whole sentence.",
-  "Take a moment to notice where the light falls.",
-  "You can care deeply and still say no.",
-  "One page is a perfectly good visit to a book.",
+  epictetus(
+    15,
+    "At life’s table, take a modest share and let the dish pass on."
+  ),
+  marcus(
+    "6.6",
+    "The finest revenge is to keep their cruelty out of your character."
+  ),
+  seneca(2, "Stay with one good book long enough for it to change you."),
 
-  "Let your hands open for a moment.",
-  "You can begin again halfway through a Tuesday.",
-  "Think of someone whose laugh you’d know anywhere.",
-  "A few minutes outside belong on the calendar too.",
-  "Something you do easily today once took all your courage.",
+  epictetus(
+    10,
+    "Every difficulty asks which strength you’ll bring to meet it."
+  ),
+  marcus("3.4", "How much of your life goes into guessing what others think?"),
+  seneca(
+    47,
+    "The person you order about breathes the same air and dies as you do."
+  ),
 
-  "You’re allowed to enjoy the part you’ve already finished.",
-  "Notice one shade of green you’d find hard to name.",
-  "A short walk can be its own destination.",
-  "You can ask for company before you know what to say.",
-  "Let this breath finish at its own pace.",
+  epictetus(8, "Practise wanting the day you have, exactly as it unfolds."),
+  marcus("6.21", "Show me where I’m wrong and I’ll gladly change my mind."),
+  seneca(13, "How much of today’s suffering belongs to an imagined tomorrow?"),
 
-  "You can take a break before you run out of steam.",
-  "Someone taught you a small kindness you still carry.",
-  "Put both feet down. Let the chair hold you.",
-  "Put on a song you used to know by heart.",
-  "A slower answer can be a kinder one.",
+  epictetus(
+    28,
+    "Would you hand a stranger your body? Why give an insult your mind?"
+  ),
+  marcus("9.5", "You can do an injustice by standing aside."),
+  seneca(
+    5,
+    "Eat from clay as gladly as from silver, and from silver as simply as clay."
+  ),
 
-  "Give one ordinary thing your full attention.",
-  "Even a small boundary makes room for something you love.",
-  "A warm cup is a good reason to use both hands.",
-  "A bad five minutes can stay five minutes.",
-  "You’re allowed to be a beginner in public.",
+  epictetus(
+    4,
+    "Expect splashes at the baths. Decide beforehand to keep your temper."
+  ),
+  marcus("8.32", "Build a life one action at a time. Give each one its due."),
+  seneca(9, "Seek a friend for the chance to stand by someone in trouble."),
 
-  "Let your jaw soften. Leave a little space between your teeth.",
-  "You can be proud of something nobody else saw.",
-  "Remember a place where you felt welcome.",
-  "A few minutes of play need no explanation.",
-  "The next small choice is still yours.",
+  epictetus(
+    17,
+    "The length of your part is up to the playwright. Play it well."
+  ),
+  marcus(
+    "4.24",
+    "Before you take on another task, ask whether it needs doing."
+  ),
+  seneca(11, "Choose someone you admire. Live as if they could see you."),
 
-  "Leave one silence unfilled.",
-  "You can take the scenic way home.",
-  "A friend might love to hear what reminded you of them.",
-  "Notice the steady things holding you up today.",
-  "You can set a worry down and come back to it later.",
+  epictetus(
+    29,
+    "Before you dream of the Olympic crown, consider the training."
+  ),
+  marcus("7.22", "Remember your own mistakes when someone else stumbles."),
+  seneca(16, "Hunger knows when it has enough. Vanity never does."),
 
-  "Feel the air on the backs of your hands.",
-  "One honest sentence is enough to start a conversation.",
-  "You have time to notice something beautiful on the way.",
-  "A mistake can be small enough to mend.",
-  "You deserve a little of the care you give away.",
+  epictetus(
+    13,
+    "Let people think you foolish about things you’ve chosen to let go."
+  ),
+  marcus(
+    "5.1",
+    "The birds are already at their work. What did you wake up to do?"
+  ),
+  seneca(3, "Take your time choosing a friend. Once you choose, trust them."),
 
-  "Let the next minute belong to just one thing.",
-  "Think of a meal you’d love to share again.",
-  "You can pause between a feeling and a reply.",
-  "Look up long enough to see a cloud change shape.",
-  "Let today end with a few things unfinished."
+  epictetus(
+    43,
+    "You can grasp a quarrel by the injury or by the bond you share."
+  ),
+  marcus("2.11", "You might leave life today. Let that shape your next words."),
+  seneca(33, "You’ve learnt what the great thinkers said. What do you say?"),
+
+  epictetus(
+    6,
+    "The beauty of your horse belongs to the horse. Take pride in how you act."
+  ),
+  marcus(
+    "5.20",
+    "When the way is blocked, the obstacle gives you something to practise."
+  ),
+  seneca(40, "Speak slowly enough to keep your own words under your command."),
+
+  epictetus(19, "Choose contests where the victory lies in your own hands."),
+  marcus(
+    "4.3",
+    "You can retreat into your own mind without travelling a mile."
+  ),
+  seneca(6, "What joy would there be in wisdom you had to keep to yourself?"),
+
+  epictetus(
+    23,
+    "The moment you live for applause, the audience sets your course."
+  ),
+  marcus(
+    "10.4",
+    "When someone is mistaken, show them gently what they missed."
+  ),
+  seneca(18, "Try a few days with very little. Is this what you feared?"),
+
+  epictetus(33, "Decide who you mean to be. Keep to it in company and alone."),
+  marcus(
+    "8.47",
+    "An event arrives with your judgement attached. You can revise it."
+  ),
+  seneca(63, "In mourning a friend, remember the friends still within reach."),
+
+  epictetus(
+    35,
+    "If the act is right, why hide it from someone who might disapprove?"
+  ),
+  marcus("6.54", "What harms the hive can hardly be good for the bee."),
+  seneca(
+    27,
+    "You can hire someone to recite Homer. You can’t hire them to be wise for you."
+  ),
+
+  epictetus(
+    37,
+    "Take a part beyond your powers and you lose the one you could play well."
+  ),
+  marcus(
+    "4.17",
+    "Stop living as if you had ten thousand years. Do good today."
+  ),
+  seneca(
+    23,
+    "Choose a worthy course. A life spent drifting belongs to the current."
+  ),
+
+  epictetus(44, "A larger fortune makes you richer. What makes you better?"),
+  marcus(
+    "2.1",
+    "Expect difficult people today. Like two hands, you were made to work together."
+  ),
+  seneca(
+    15,
+    "Name the point at which you’ll have enough, while you can still see it."
+  ),
+
+  epictetus(
+    46,
+    "At dinner, let your manners teach what you know of philosophy."
+  ),
+  marcus(
+    "5.5",
+    "Honesty, patience and generosity are open to you whatever your talents."
+  ),
+  seneca(26, "Facing mortality takes away one of fear’s strongest weapons."),
+
+  epictetus(
+    9,
+    "An injured leg may stop your walk. It leaves your power to choose intact."
+  ),
+  marcus(
+    "7.54",
+    "Accept this moment, treat this person fairly, examine this thought."
+  ),
+  seneca(20, "Let wealth sit lightly in your hands, ready to leave."),
+
+  epictetus(
+    20,
+    "Give yourself time after an insult. The first impulse loses its grip."
+  ),
+  marcus(
+    "3.12",
+    "Do the work in front of you with your whole strength and with kindness."
+  ),
+  seneca(
+    48,
+    "What burden does your clever argument lift from someone’s shoulders?"
+  ),
+
+  epictetus(
+    26,
+    "When your cup breaks, remember how calmly you took it when mine broke."
+  ),
+  marcus(
+    "11.18",
+    "Before anger takes charge, count the times you’ve needed forgiveness."
+  ),
+  seneca(32, "Live today so fully that tomorrow can come as a gift."),
+
+  epictetus(
+    5,
+    "Between what happened and your distress lies what you believe it means."
+  ),
+  marcus("9.42", "Why expect a world full of people to be free of fools?"),
+  seneca(
+    24,
+    "Take the mask off what frightens you. Look closely at what remains."
+  )
 ]
-const readings = pauses.map((text) => [text, "Stoic", "A quiet moment"])
-classics.forEach((entry, i) => readings.splice(i * 6 + 5, 0, entry))
 
 // Each scene has its own palette even if the image request fails.
 const scenes = [
@@ -198,7 +295,9 @@ async function advance() {
   document.querySelector("h1").textContent = text
   const work = document.createElement("i")
   work.textContent = book
-  document.querySelector("#source").replaceChildren(author + "  ·  ", work)
+  document
+    .querySelector("#source")
+    .replaceChildren("Adapted from " + author + "  ·  ", work)
   try {
     localStorage.setItem("wellbeing-reading", String(reading))
     localStorage.setItem("wellbeing-scene", String(scene))
