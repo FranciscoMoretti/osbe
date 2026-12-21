@@ -27,13 +27,22 @@ body {
 }
 #landscape img {
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 1.2s;
+  visibility: hidden;
   filter: saturate(0.65) blur(2px);
   transform: scale(1.015);
 }
 #landscape img.active {
-  opacity: 1;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #landscape img.active {
+    animation: reveal 480ms ease-out;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.8;
+  }
 }
 #landscape:after {
   content: "";

@@ -81,7 +81,11 @@ function different(count, last) {
   if (!(last >= 0 && last < count)) return Math.floor(Math.random() * count)
   return (last + 1 + Math.floor(Math.random() * (count - 1))) % count
 }
-let landscape = previous("scene")
+const lastScene = previous("scene")
+let landscape =
+  lastScene >= 0 && lastScene < landscapes.length
+    ? lastScene
+    : Math.floor(Math.random() * landscapes.length)
 const images = landscapes.map((name) => {
   const img = new Image()
   img.src = name + ".webp"
@@ -98,7 +102,7 @@ function scene(index) {
 let index = different(entries.length, previous("reading"))
 function render() {
   remember("reading", index)
-  scene(different(images.length, landscape))
+  scene((landscape + 1) % images.length)
   const [quote, author, book] = entries[index]
   get("h1").textContent = quote
   const work = document.createElement("i")
